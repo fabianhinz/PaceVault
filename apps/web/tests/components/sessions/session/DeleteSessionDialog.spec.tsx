@@ -4,11 +4,9 @@ import { mock, type MockProxy } from 'vitest-mock-extended';
 import type { UseMutationResult } from '@tanstack/react-query';
 import { DeleteSessionDialog } from '@/components/sessions/session/DeleteSessionDialog.tsx';
 import { useDeleteSessionMutation } from '@/mutations/sessions/useDeleteSessionMutation.ts';
-import { INITIAL_SEGMENTS_STORE_STATE, useSegmentsStore } from '@/store/segments.ts';
 import { renderWithProviders } from '@testUtils/render.ts';
 import { createMatchMedia } from '@testUtils/matchMedia.ts';
 import { createMockTrainingSession } from '@pacevault/testing/sessions.ts';
-import { createMockSegment } from '@tests/factories/segments.ts';
 
 vi.mock('@/mutations/sessions/useDeleteSessionMutation.ts', () => ({
   useDeleteSessionMutation: vi.fn(),
@@ -20,14 +18,9 @@ class ResizeObserverStub {
   disconnect = vi.fn();
 }
 
-type DeleteSessionMutation = UseMutationResult<
-  void,
-  Error,
-  { sessionId: string; segmentIds: string[] }
->;
+type DeleteSessionMutation = UseMutationResult<void, Error, { sessionId: string }>;
 
 const session = createMockTrainingSession({ id: 's1' });
-const sourceOf = (sessionId: string) => ({ ...createMockSegment().source, sessionId });
 
 const renderDialog = () =>
   renderWithProviders(<DeleteSessionDialog session={session} open onOpenChange={vi.fn()} />);
@@ -41,7 +34,6 @@ describe(DeleteSessionDialog.name, () => {
     deleteSession = mock<DeleteSessionMutation>();
     deleteSession.mutateAsync.mockResolvedValue(undefined);
     vi.mocked(useDeleteSessionMutation).mockReturnValue(deleteSession);
-    useSegmentsStore.setState(INITIAL_SEGMENTS_STORE_STATE);
   });
 
   it('names the session by the title the session list shows', () => {
@@ -71,41 +63,13 @@ describe(DeleteSessionDialog.name, () => {
     expect(view.queryByText(/cycling/)).not.toBeInTheDocument();
   });
 
-  it('shows no segment note without segments', () => {
+  it('Delete calls the mutation with the session id', async () => {
     const view = renderDialog();
 
-    expect(view.queryByText(/Also removes/)).not.toBeInTheDocument();
-  });
-
-  it("lists the session's segments as plain items and removes them on Delete", async () => {
-    useSegmentsStore.setState({
-      segments: [
-        createMockSegment({
-          id: 'hill',
-          name: 'Hill',
-          distanceMeters: 1400,
-          source: sourceOf('s1'),
-        }),
-        createMockSegment({ id: 'other', name: 'Other', source: sourceOf('s2') }),
-        createMockSegment({ id: 'loop', name: 'Loop', source: sourceOf('s1') }),
-      ],
-    });
-    const view = renderDialog();
-
-    expect(view.getByText('Also removes 2 segments')).toBeInTheDocument();
-    expect(view.getByText('Hill')).toBeInTheDocument();
-    expect(view.getByText('1.4 km')).toBeInTheDocument();
-    expect(view.getByText('Loop')).toBeInTheDocument();
-    expect(view.queryByText('Other')).not.toBeInTheDocument();
-    expect(view.queryByRole('button', { name: 'Hill' })).not.toBeInTheDocument();
     fireEvent.click(view.getByRole('button', { name: 'Delete' }));
 
     await waitFor(() =>
-      expect(deleteSession.mutateAsync).toHaveBeenCalledWith({
-        sessionId: 's1',
-        segmentIds: ['hill', 'loop'],
-      }),
+      expect(deleteSession.mutateAsync).toHaveBeenCalledWith({ sessionId: 's1' }),
     );
-    expect(useSegmentsStore.getState().segments.map((segment) => segment.id)).toEqual(['other']);
   });
 });

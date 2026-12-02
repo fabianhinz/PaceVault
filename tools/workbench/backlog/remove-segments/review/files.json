@@ -1,0 +1,650 @@
+{
+  "item": "remove-segments",
+  "generated": "2026-12-02",
+  "base": "35fbd26942c32927ca087d0ce0cf5284838a250e",
+  "ref": "merge-base main HEAD",
+  "planned": [
+    {
+      "path": "apps/web/CLAUDE.md",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/e2e/helpers/seed.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/e2e/segments.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/charts/SeriesRail.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/DashboardZoomReset.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/index.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/layout/DockTabs.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/DeckGLOverlay.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useLapLayers.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useMapCameraEffect.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useMapCameraInputs.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useMapCameraTarget.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useMapScene.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useMapTracks.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useSegmentLayers.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useSegmentMapTracks.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useTerrainLapStateEffect.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/hooks/useTrackLayers.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/mapCamera.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/mapScene.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/mapBackground/trackColors.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/segments/BestCrown.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/BestHighlight.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/CreateSegmentDialog.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/DeleteSegmentDialog.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/PassItem.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/PassStrip.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/PassStripSkeleton.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/PassTile.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SaveSegmentPill.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentActionsMenu.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentCompactItem.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentDetail.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentHeader.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentItem.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentItemSkeleton.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentNameDialog.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentPassesNote.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentPeek.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentsEmpty.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/SegmentsTab.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/SegmentChannelChart.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/SegmentChannelRail.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/SegmentChartsExplorer.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/SegmentExplorerFrame.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/hooks/useSegmentChartRows.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/segmentChannels.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/segmentChartRows.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/charts/segmentExplorerHover.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useClearExplorerMarkersEffect.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useFilteredSegments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useListExpansion.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useReferenceSegmentMenuEntry.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSaveSegment.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSegmentDetail.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSegmentPassSelection.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSegmentTitle.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSegments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSessionReferenceSegment.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSessionSegments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/hooks/useSimilarSegment.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/index.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/segmentCreation.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/segmentFacts.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/segmentFilter.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/segmentPasses.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/segmentsSnackbars.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/segments/types.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/sessions/charts/SessionChartsExplorer.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/sessions/charts/railRange.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/DeleteSessionDialog.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SegmentRideRail.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SegmentsRow.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SessionActionsMenu.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SessionSegmentItem.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SessionSegmentList.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/components/sessions/session/SessionSummaryCard.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/components/settings/deleteAllData.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/analysis/laps.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/analysis/movingTime.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/analysis/segmentMatching.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/lib/analysis/segmentPrefilter.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/lib/debug/pvDebug.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/debug/segmentMetrics.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/lib/format/formatters.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/storage/db.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/storage/storageBreakdown.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/lib/workers/segments.worker.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/lib/workers/segmentsContract.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/microcopy/segments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/mutations/segments/useDeleteSegmentMutation.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/mutations/sessions/useDeleteSessionMutation.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/pages/SegmentDetailPage.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/queries/segments/useSegmentPasses.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/queries/sessions/useSessionRecordSlices.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/routing/AppRoutes.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/routing/dashboardTab.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/routing/pageRegistry.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/routing/urlQuery.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/store/mapFocus.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/src/store/segmentFocus.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/store/segments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/src/types.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/components/mapBackground/hooks/useMapHover.integration.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/components/mapBackground/hooks/useMapTracks.integration.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/components/mapBackground/mapScene.integration.spec.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/components/segments/SegmentActionsMenu.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/SegmentDetail.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/SegmentItem.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/SegmentNameDialog.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/charts/hooks/useSegmentChartRows.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/charts/segmentChartRows.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/charts/segmentExplorerHover.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/hooks/useSaveSegment.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/hooks/useSegmentDetail.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/hooks/useSegmentPassSelection.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/hooks/useSegmentTitle.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/hooks/useSessionSegments.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/segmentCreation.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/segmentFilter.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/segments/segmentPasses.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/sessions/session/DeleteSessionDialog.spec.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/components/sessions/session/SegmentsRow.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/components/sessions/session/SessionActionsMenu.spec.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/factories/segments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/lib/analysis/movingTime.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/lib/analysis/segmentMatching.integration.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/lib/analysis/segmentMatching.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/lib/analysis/segmentPrefilter.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/lib/format/formatters.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/lib/storage/db.integration.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/lib/storage/db.segments.integration.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/lib/workers/segmentsContract.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/routing/dashboardTab.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "apps/web/tests/routing/pageRegistry.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/routing/useRouteMatch.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/store/mapFocus.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "apps/web/tests/store/segments.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "packages/engine/SOURCES.md",
+      "status": "modified"
+    },
+    {
+      "path": "packages/engine/src/segments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "packages/engine/tests/segments.perf.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "packages/engine/tests/segments.spec.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "packages/i18n/messages/de.json",
+      "status": "modified"
+    },
+    {
+      "path": "packages/i18n/messages/en.json",
+      "status": "modified"
+    },
+    {
+      "path": "packages/testing/CLAUDE.md",
+      "status": "modified"
+    },
+    {
+      "path": "packages/testing/src/segments.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "packages/testing/src/series.ts",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/src/components/pvPlotStrip/PvPlotStripMarker.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/src/components/pvPlotStrip/PvPlotStripTile.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/src/components/pvPlotStrip/types.ts",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/src/lib/tokens.ts",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/src/theme.css",
+      "status": "modified"
+    },
+    {
+      "path": "packages/ui/tests/components/pvPlotStrip/PvPlotStripTile.spec.ts",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/chart-touch-zoom/plan.md",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/coach-rationale-raw-keys/plan.md",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/durability/plan.md",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/durability/research/fatigue-resistance.md",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/e2e-speed/plan.md",
+      "status": "modified"
+    },
+    {
+      "path": "tools/workbench/backlog/wireframe-first-explore/plan.md",
+      "status": "modified"
+    }
+  ],
+  "notPlanned": [],
+  "untouched": []
+}

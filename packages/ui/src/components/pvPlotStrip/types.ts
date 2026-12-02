@@ -1,4 +1,4 @@
-export type PlotStripTone = 'neutral' | 'best';
+export type PlotStripTone = 'neutral' | 'highlight';
 
 export interface PlotStripPosition {
   ratio: number;

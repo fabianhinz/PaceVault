@@ -14,8 +14,6 @@ const TRACKS_LISTED_BY_SCENE_KIND: Record<MapSceneKind, boolean> = {
   overview: true,
   trip: true,
   session: false,
-  segmentTab: true,
-  segmentPage: true,
   studioTab: false,
   studioRoute: false,
 };

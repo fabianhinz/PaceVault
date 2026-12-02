@@ -7,7 +7,6 @@ import {
   formatDuration,
   formatDistance,
   formatSubSport,
-  formatSignedRaceTime,
   formatRaceTime,
   formatTimeHMS,
   toDateString,
@@ -155,13 +154,5 @@ describe(toDateString.name, () => {
   it('does not shift to next day for late-night local timestamps', () => {
     const d = new Date(2024, 11, 31, 23, 59); // Dec 31, 11:59 PM local
     expect(toDateString(d.getTime())).toBe('2024-12-31');
-  });
-});
-
-describe(formatSignedRaceTime.name, () => {
-  it('signs a gap and prints a plus for zero', () => {
-    expect(formatSignedRaceTime(48)).toBe('+0:48');
-    expect(formatSignedRaceTime(-72)).toBe('−1:12');
-    expect(formatSignedRaceTime(0.2)).toBe('+0:00');
   });
 });

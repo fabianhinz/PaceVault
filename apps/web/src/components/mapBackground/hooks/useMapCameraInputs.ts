@@ -11,14 +11,12 @@ import type { MapTrack } from './types.ts';
 import { useStudioMapTracks } from './useStudioMapTracks.ts';
 import { useSessionFitBounds } from './useSessionFitBounds.ts';
 import { useMapCameraTarget } from './useMapCameraTarget.ts';
-import { useSegmentMapTracks } from './useSegmentMapTracks.ts';
 import { useMapScene } from './useMapScene.ts';
 import { sceneSessionId, sceneTripSessionIds } from '@/components/mapBackground/mapScene.ts';
 
 interface MapCameraInputs {
   target: MapCameraTarget;
   studioBounds: GPSBounds | null;
-  segmentBounds: GPSBounds | null;
   tripSessionIds: string[];
   lapCloseCount: number;
   refitRequest: number;
@@ -38,7 +36,6 @@ export const useMapCameraInputs = ({
 }): MapCameraInputs => {
   const target = useMapCameraTarget();
   const studioBounds = useStudioMapTracks().bounds;
-  const segmentBounds = useSegmentMapTracks().bounds;
   const scene = useMapScene();
   const tripSessionIds = sceneTripSessionIds(scene);
   const lapCloseCount = useMapControlsStore((s) => s.lapCloseCount);
@@ -54,7 +51,6 @@ export const useMapCameraInputs = ({
   return {
     target,
     studioBounds,
-    segmentBounds,
     tripSessionIds,
     lapCloseCount,
     refitRequest,

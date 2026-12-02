@@ -21,8 +21,6 @@ const TRACKS_SHOWN_BY_SCENE_KIND: Record<MapSceneKind, boolean> = {
   overview: true,
   trip: true,
   session: false,
-  segmentTab: true,
-  segmentPage: false,
   studioTab: false,
   studioRoute: false,
 };
@@ -44,9 +42,6 @@ export const useTrackLayers = ({
   const shown = TRACKS_SHOWN_BY_SCENE_KIND[scene.kind];
   const hoveredSessionId = useMapFocusStore((s) =>
     sceneHoveredId({ hover: s.mapHover, sceneKey: scene.key, kind: 'session' }),
-  );
-  const segmentHovered = useMapFocusStore(
-    (s) => sceneHoveredId({ hover: s.mapHover, sceneKey: scene.key, kind: 'segment' }) !== null,
   );
   const trackIntensity = useMapPreferencesStore((s) => s.trackIntensity);
   const pointerFine = useDevice().pointerFine;
@@ -77,7 +72,7 @@ export const useTrackLayers = ({
         getColor: (d) => {
           const [r, g, b] = TRACK_COLOR_BY_SPORT[d.track.sport];
           let alpha = ALPHA_BY_TRACK_INTENSITY[trackIntensity];
-          if (segmentHovered || (hoveredSessionId !== null && hoveredSessionId !== d.sessionId)) {
+          if (hoveredSessionId !== null && hoveredSessionId !== d.sessionId) {
             alpha = 0;
           } else if (hoveredSessionId === d.sessionId) {
             alpha = trackModifiers.alpha.highlighted;
@@ -94,7 +89,7 @@ export const useTrackLayers = ({
         capRounded: true,
         pickable: true,
         updateTriggers: {
-          getColor: [hoveredSessionId, trackIntensity, segmentHovered],
+          getColor: [hoveredSessionId, trackIntensity],
           getWidth: [hoveredSessionId],
         },
         transitions,
@@ -102,13 +97,5 @@ export const useTrackLayers = ({
         ...eventHandlers,
       }),
     ];
-  }, [
-    shown,
-    segmentHovered,
-    trackData,
-    hoveredSessionId,
-    eventHandlers,
-    trackIntensity,
-    pointerFine,
-  ]);
+  }, [shown, trackData, hoveredSessionId, eventHandlers, trackIntensity, pointerFine]);
 };

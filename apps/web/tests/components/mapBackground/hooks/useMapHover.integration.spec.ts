@@ -12,16 +12,16 @@ describe(useMapHover.name, () => {
 
   it('sets the hover with the scene it was set in and clears it on pointer leave', () => {
     window.matchMedia = createMatchMedia(DESKTOP_MIN_WIDTH, { pointerFine: true });
-    const hook = renderHookWithProviders(() => useMapHover({ kind: 'segment', id: 'seg-1' }), {
-      initialPath: '/?tab=segments',
+    const hook = renderHookWithProviders(() => useMapHover({ kind: 'session', id: 'session-1' }), {
+      initialPath: '/',
     });
 
     act(() => {
       hook.result.current.onPointerEnter();
     });
     expect(useMapFocusStore.getState().mapHover).toEqual({
-      target: { kind: 'segment', id: 'seg-1' },
-      sceneKey: 'segmentTab /',
+      target: { kind: 'session', id: 'session-1' },
+      sceneKey: 'overview /',
     });
 
     act(() => {
@@ -52,8 +52,8 @@ describe(useMapHover.name, () => {
 
   it('clears the hover when its card unmounts (pointerLeave may not fire)', () => {
     window.matchMedia = createMatchMedia(DESKTOP_MIN_WIDTH, { pointerFine: true });
-    const hook = renderHookWithProviders(() => useMapHover({ kind: 'segment', id: 'seg-1' }), {
-      initialPath: '/?tab=segments',
+    const hook = renderHookWithProviders(() => useMapHover({ kind: 'session', id: 'session-1' }), {
+      initialPath: '/',
     });
     act(() => {
       hook.result.current.onPointerEnter();
@@ -66,8 +66,8 @@ describe(useMapHover.name, () => {
 
   it('an unmounting card leaves the hover of another card in place', () => {
     window.matchMedia = createMatchMedia(DESKTOP_MIN_WIDTH, { pointerFine: true });
-    const hook = renderHookWithProviders(() => useMapHover({ kind: 'segment', id: 'seg-1' }));
-    const other = { target: { kind: 'segment' as const, id: 'seg-2' }, sceneKey: 'segmentTab /' };
+    const hook = renderHookWithProviders(() => useMapHover({ kind: 'session', id: 'session-1' }));
+    const other = { target: { kind: 'session' as const, id: 'session-2' }, sceneKey: 'overview /' };
     useMapFocusStore.getState().setMapHover(other);
 
     hook.unmount();

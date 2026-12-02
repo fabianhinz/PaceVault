@@ -55,7 +55,7 @@ describe(PvPlotStripTile.name, () => {
   });
 
   it('draws the marker icon in place of the dot', () => {
-    expect(markerOf(renderTile({ markerIcon: Crown, tone: 'best' }))).toBe('icon');
+    expect(markerOf(renderTile({ markerIcon: Crown, tone: 'highlight' }))).toBe('icon');
   });
 
   it('presses an idle tile', () => {

@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Remove segments · Review</title>
+    <link rel="stylesheet" href="../../../shared/review.css" />
+  </head>
+  <body class="rv">
+    <main class="rv-doc">
+      <header class="rv-text">
+        <p class="rv-over">Review · round 1</p>
+        <h1>Remove the segments feature again</h1>
+        <p>
+          Segments (#74) are out of the app: dashboard tab, session summary row, Save-segment pill,
+          reference-segment menu entry, segment list in the delete dialog, segment page, map layers,
+          the <code>segment-passes</code> store, engine and test code and 32 messages. What #74
+          brought besides segments stays. 182 files changed, 90 insertions, 12 464 deletions.
+        </p>
+      </header>
+
+      <h2>Changes</h2>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C1</span>Dashboard without tabs</h3>
+        <div class="rv-text">
+          <p>The Dashboard / Segments tab shell is gone; the page is the grid of the test-data peek, Current Form and the charts card again. <code>?tab=segments</code> is no longer read and shows the plain dashboard (Q3). The zoom reset pill no longer takes <code>pinning</code>.</p>
+          <p class="rv-refs"><code>apps/web/src/components/dashboard/index.tsx:11-23</code>; <code>apps/web/src/components/dashboard/DashboardZoomReset.tsx:10-14</code>; <code>apps/web/src/routing/pageRegistry.ts:17</code>, <code>:35</code> (<code>NoParams</code>).</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · dashboard</span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-dashboard.png"
+                alt="C1 before · Desktop · dashboard"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-dashboard.png"
+                alt="C1 after · Desktop · dashboard"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C1 desktop dashboard: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · dashboard</span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-dashboard.png"
+                alt="C1 before · Phone · dashboard"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-dashboard.png"
+                alt="C1 after · Phone · dashboard"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · <code>/?tab=segments</code></span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-dashboard-segments-tab.png"
+                alt="C1 before · Desktop · dashboard-segments-tab"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-dashboard-segments-tab.png"
+                alt="C1 after · Desktop · dashboard-segments-tab"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C1 desktop dashboard-segments-tab: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · <code>/?tab=segments</code></span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-dashboard-segments-tab.png"
+                alt="C1 before · Phone · dashboard-segments-tab"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-dashboard-segments-tab.png"
+                alt="C1 after · Phone · dashboard-segments-tab"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C2</span>Session summary card: segments row gone</h3>
+        <div class="rv-text">
+          <p>The card lists weather, training effect, laps and more stats; the segments row and its list, ride rail and items are deleted.</p>
+          <p class="rv-refs"><code>apps/web/src/components/sessions/session/SessionSummaryCard.tsx:16-26</code>.</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · session summary card</span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-session-summary.png"
+                alt="C2 before · Desktop · session-summary"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-session-summary.png"
+                alt="C2 after · Desktop · session-summary"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C2 desktop session-summary: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · session summary card</span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-session-summary.png"
+                alt="C2 before · Phone · session-summary"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-session-summary.png"
+                alt="C2 after · Phone · session-summary"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C3</span>Zoomed session charts: Save-segment pill gone</h3>
+        <div class="rv-text">
+          <p>After a drag zoom only Reset zoom shows; the pill is self-closing again. The phone shots show no pill before or after: <code>PvZoomResetPill</code> is hidden below <code>lg</code>.</p>
+          <p class="rv-refs"><code>apps/web/src/components/sessions/charts/SessionChartsExplorer.tsx:350-354</code>.</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · heart rate chart zoomed</span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-session-charts-zoomed.png"
+                alt="C3 before · Desktop · session-charts-zoomed"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-session-charts-zoomed.png"
+                alt="C3 after · Desktop · session-charts-zoomed"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C3 desktop session-charts-zoomed: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · heart rate chart zoomed</span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-session-charts-zoomed.png"
+                alt="C3 before · Phone · session-charts-zoomed"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-session-charts-zoomed.png"
+                alt="C3 after · Phone · session-charts-zoomed"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C4</span>Session actions menu: no reference-segment entry</h3>
+        <div class="rv-text">
+          <p>"Use as reference segment" and its dialog are gone; the menu is Manage trip, Edit route in Studio, Export as GPX, Delete.</p>
+          <p class="rv-refs"><code>apps/web/src/components/sessions/session/SessionActionsMenu.tsx:24-50</code>, <code>:54-67</code>.</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · actions menu open</span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-session-actions-menu.png"
+                alt="C4 before · Desktop · session-actions-menu"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-session-actions-menu.png"
+                alt="C4 after · Desktop · session-actions-menu"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C4 desktop session-actions-menu: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · actions menu open</span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-session-actions-menu.png"
+                alt="C4 before · Phone · session-actions-menu"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-session-actions-menu.png"
+                alt="C4 after · Phone · session-actions-menu"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C5</span>Delete-session dialog without the segment list</h3>
+        <div class="rv-text">
+          <p>The dialog keeps its #74 shape and the description naming the session by title and date (Q5); the list of affected segments is gone. The mutation takes <code>{ sessionId }</code> again and no longer clears segment passes (Q8).</p>
+          <p class="rv-refs"><code>apps/web/src/components/sessions/session/DeleteSessionDialog.tsx:38</code>, <code>:49-57</code>; <code>apps/web/src/mutations/sessions/useDeleteSessionMutation.ts:11-19</code>, <code>:21-25</code>. Test: <code>apps/web/tests/components/sessions/session/DeleteSessionDialog.spec.tsx</code>.</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · delete dialog open</span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-delete-session-dialog.png"
+                alt="C5 before · Desktop · delete-session-dialog"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-delete-session-dialog.png"
+                alt="C5 after · Desktop · delete-session-dialog"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C5 desktop delete-session-dialog: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · delete dialog open</span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-delete-session-dialog.png"
+                alt="C5 before · Phone · delete-session-dialog"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-delete-session-dialog.png"
+                alt="C5 after · Phone · delete-session-dialog"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">C6</span>Segment page redirects to the dashboard</h3>
+        <div class="rv-text">
+          <p><code>/segments/:id</code> has no route any more; the catch-all sends it to <code>/</code>. The before shot is a saved segment's page, the after shot the same URL.</p>
+          <p class="rv-refs"><code>apps/web/src/routing/AppRoutes.tsx:16-22</code> (routes), <code>:25-28</code> (catch-all).</p>
+        </div>
+        <div class="rv-cmp">
+          <p class="rv-cmp__head">
+            <span>Desktop · 1280 × 800 · <code>/segments/&lt;id&gt;</code></span><span>drag to compare</span>
+          </p>
+          <div class="rv-scroll">
+            <div class="rv-stage rv-swipe" style="--w: 1280px">
+              <img
+                src="before/d-en-segment-page.png"
+                alt="C6 before · Desktop · segment-page"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <img
+                class="rv-after"
+                src="after/d-en-segment-page.png"
+                alt="C6 after · Desktop · segment-page"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <span class="rv-tag rv-tag--before">Before</span
+              ><span class="rv-tag rv-tag--after">After</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="C6 desktop segment-page: before / after split"
+              />
+            </div>
+          </div>
+          <p class="rv-cmp__head"><span>Phone · 390 × 844 · <code>/segments/&lt;id&gt;</code></span></p>
+          <div class="rv-pair" style="--w: 390px">
+            <figure>
+              <figcaption>Before</figcaption>
+              <img
+                src="before/p-en-segment-page.png"
+                alt="C6 before · Phone · segment-page"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <figcaption>After</figcaption>
+              <img
+                src="after/p-en-segment-page.png"
+                alt="C6 after · Phone · segment-page"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <h2>Changes without UI</h2>
+      <article class="rv-entry">
+        <h3><span class="rv-chip">N1</span>Map: segment layers, scenes, camera and hover out</h3>
+        <div class="rv-text">
+          <p>
+            No segment tracks, crowns or span highlights on the map; the scenes are overview, trip,
+            session, studio tab and studio route; hover targets are session and studio route. Session
+            tracks no longer dim for a segment hover. Lap hover in 2D and 3D runs on
+            <code>hoveredLapIndex</code> as before.
+          </p>
+          <p class="rv-refs">
+            <code>apps/web/src/components/mapBackground/mapScene.ts:3-8</code>;
+            <code>apps/web/src/store/mapFocus.ts:4</code>;
+            <code>apps/web/src/components/mapBackground/DeckGLOverlay.tsx:33-45</code>;
+            <code>apps/web/src/components/mapBackground/hooks/useLapLayers.ts:45-55</code>.
+          </p>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">N2</span>Stored data: <code>segment-passes</code> out of the schema</h3>
+        <div class="rv-text">
+          <p>
+            The schema and the upgrade no longer name <code>segment-passes</code>;
+            <code>DB_VERSION</code> stays 5 (Q2). A device that used segments keeps the store and the
+            <code>store-segments</code> entry in <code>kv</code> on disk, unread (Delete all data
+            still clears <code>kv</code>). The Settings storage breakdown has no segment row; Delete
+            all data no longer resets segment state.
+          </p>
+          <p class="rv-refs">
+            <code>apps/web/src/lib/storage/db.ts:41</code>, <code>:48-66</code>, <code>:96</code>;
+            <code>apps/web/src/lib/storage/storageBreakdown.ts:6-14</code>;
+            <code>apps/web/src/components/settings/deleteAllData.ts:17-33</code>.
+          </p>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">N3</span>Engine, test data and messages</h3>
+        <div class="rv-text">
+          <p>
+            <code>packages/engine/src/segments.ts</code>, <code>packages/testing/src/segments.ts</code>
+            and the GPS path series in <code>packages/testing/src/series.ts</code> are gone, with the
+            app orphans (moving clock, record span helpers, signed race time, two date modes). 32
+            message keys left <code>en.json</code> and <code>de.json</code>;
+            <code>ui_lap_clear</code> is the last entry.
+          </p>
+          <p class="rv-refs">
+            <code>packages/i18n/messages/en.json:783</code>.
+          </p>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">N4</span>Kit rename <code>best</code> → <code>highlight</code></h3>
+        <div class="rv-text">
+          <p>
+            Token, tone and state names only, same amber in both themes, no pixel change (Q9). Nothing
+            else in <code>packages/ui</code> changed (Q4).
+          </p>
+          <p class="rv-refs">
+            <code>packages/ui/src/theme.css:125</code>, <code>:344</code>;
+            <code>packages/ui/src/lib/tokens.ts:30</code>, <code>:153</code>;
+            <code>packages/ui/src/components/pvPlotStrip/types.ts:1</code>;
+            <code>packages/ui/src/components/pvPlotStrip/PvPlotStripTile.tsx:8</code>,
+            <code>:13</code>, <code>:19</code>, <code>:30</code>;
+            <code>packages/ui/src/components/pvPlotStrip/PvPlotStripMarker.tsx:25</code>.
+          </p>
+        </div>
+      </article>
+
+      <article class="rv-entry">
+        <h3><span class="rv-chip">N5</span>Backlog and docs references</h3>
+        <div class="rv-text">
+          <p>
+            Segment references are out of <code>durability</code>, <code>chart-touch-zoom</code>,
+            <code>e2e-speed</code> (with a re-measure note), <code>coach-rationale-raw-keys</code>
+            and <code>wireframe-first-explore</code>; <code>map-debug-snapshot</code> was dropped
+            (Q1). <code>fatigue-resistance.md</code> is retitled and trimmed to the science (Q7). The
+            storage row in <code>apps/web/CLAUDE.md</code>, the row in
+            <code>packages/engine/SOURCES.md</code> and the sentence in
+            <code>packages/testing/CLAUDE.md</code> are gone.
+          </p>
+          <p class="rv-refs">
+            <code>tools/workbench/backlog/durability/research/fatigue-resistance.md:1</code>.
+          </p>
+        </div>
+      </article>
+
+      <h2>Deviations</h2>
+      <ol class="rv-text">
+        <li>
+          <strong><code>fatigue-resistance.md</code> keeps its Sources list.</strong> The plan
+          trims it to the science summary; the <code>## Sources</code> list stays so the citations
+          [1]–[14] resolve.
+          <code>tools/workbench/backlog/durability/research/fatigue-resistance.md:10</code>.
+        </li>
+        <li>
+          <strong>Four files restored to their pre-#74 content</strong> (<code>git show
+          156f101^</code>), since nothing changed them after #74:
+          <code>apps/web/src/components/dashboard/index.tsx</code>,
+          <code>apps/web/src/mutations/sessions/useDeleteSessionMutation.ts</code>,
+          <code>apps/web/src/components/mapBackground/hooks/useTerrainLapStateEffect.ts</code>,
+          <code>packages/testing/src/series.ts</code>.
+        </li>
+        <li>
+          <strong>One case left in the map scene spec keeps its "S2:" name.</strong>
+          <code>apps/web/tests/components/mapBackground/mapScene.integration.spec.tsx:64</code>.
+        </li>
+        <li>
+          <strong>Extra capture scene <code>dashboard-segments-tab</code></strong> shows that
+          <code>/?tab=segments</code> lands on the plain dashboard (C1).
+        </li>
+      </ol>
+
+      <h2>Open points</h2>
+      <ol class="rv-text">
+        <li>
+          <strong>Q-a · stale line in another plan.</strong>
+          <code>tools/workbench/backlog/coach-rationale-raw-keys/plan.md:14</code> cites
+          <code>messages/*.json:337</code>, but <code>coach_rationale_base</code> is at
+          <code>packages/i18n/messages/en.json:341</code> (drift from before this item). Options:
+          (1) fix it when that item is planned; (2) fix it now.
+          <em>Recommendation: (1)</em>.
+        </li>
+        <li>
+          <strong>Q-b · "S2:" prefix</strong> in
+          <code>apps/web/tests/components/mapBackground/mapScene.integration.spec.tsx:64</code>, the
+          only case left of the S-numbered group. Options: (1) keep; (2) drop the prefix.
+          <em>Recommendation: (1)</em>.
+        </li>
+        <li>
+          <strong>Boundaries:</strong> no violations (<code>engine-is-pure</code>,
+          <code>state-no-components</code>).
+        </li>
+        <li>
+          <strong>Owner steps:</strong> the manual check below; the real-data check from the plan: on
+          a device that used segments, the app opens without an error and the Settings storage
+          breakdown still adds up to 100 % (the leftover <code>segment-passes</code> bytes are no
+          longer mapped to a category).
+        </li>
+        <li><strong>New test failures:</strong> none.</li>
+      </ol>
+
+      <h2>Verification</h2>
+      <table>
+        <tr>
+          <th>Command</th>
+          <th>Result</th>
+        </tr>
+        <tr>
+          <td><code>vp run check</code></td>
+          <td class="rv-pass">
+            pass · 13/13 (after <code>vp fmt</code> of <code>useTrackLayers.ts</code>); 17 lint
+            warnings from before
+          </td>
+        </tr>
+        <tr>
+          <td><code>vp run test</code></td>
+          <td class="rv-pass">pass · 6/6 · 1099 + 87 + 54 + 255 + 50 tests</td>
+        </tr>
+        <tr>
+          <td><code>vp run e2e</code></td>
+          <td class="rv-pass">pass · 89 passed, 0 failed</td>
+        </tr>
+        <tr>
+          <td><code>vp run build</code></td>
+          <td class="rv-pass">pass</td>
+        </tr>
+        <tr>
+          <td><code>git grep -i segment -- apps packages</code></td>
+          <td class="rv-pass">
+            only unrelated uses (GPX and route segments, dock segment, effort detection)
+          </td>
+        </tr>
+        <tr>
+          <td><code>vp run workbench:deps -- remove-segments</code></td>
+          <td class="rv-pass">
+            354 modules · 575 imports drawn · 302 added · 36 missing (the deleted planned paths);
+            boundary <code>engine-is-pure</code>, <code>state-no-components</code>: no violations
+            (889 modules, 3591 dependencies); 58 components · 71 imports; files: 160 changed and
+            planned · 0 changed not planned · 0 planned untouched (base <code>35fbd26</code>,
+            merge-base with main); interfaces: 52 planned files · 217 exports, 0 not planned files ·
+            0 exports, 0 missing
+          </td>
+        </tr>
+        <tr>
+          <td><code>vp run workbench:capture -- tools/workbench/backlog/remove-segments/review</code></td>
+          <td class="rv-pass">pass · 6 tests, 28 after shots</td>
+        </tr>
+      </table>
+      <p class="rv-text">
+        The German shots (<code>d-de-*</code>, <code>p-de-*</code> in <code>before/</code> and
+        <code>after/</code>, 28 files) are not shown: they show the same changes as the English ones.
+      </p>
+
+      <h2>How to check</h2>
+      <ol class="rv-text">
+        <li>Open the dashboard: no Dashboard / Segments tabs above Current Form.</li>
+        <li>Open <code>/?tab=segments</code>: the same plain dashboard.</li>
+        <li>
+          Open a session: the summary card shows weather, training effect, laps and more stats, no
+          segments row.
+        </li>
+        <li>
+          Drag-zoom a chart on desktop: only Reset zoom appears, no Save as segment.
+        </li>
+        <li>
+          Open the session's ⋮ menu: Manage trip, Edit route in Studio, Export as GPX, Delete; no
+          "Use as reference segment".
+        </li>
+        <li>
+          Press Delete: the dialog names the session by title and date, no segment list; confirm on a
+          test session and it is gone from the list.
+        </li>
+        <li>
+          On the map, hover laps on a session in 2D and in 3D: the lap highlights as before; on the
+          dashboard, hovering a track still highlights it.
+        </li>
+        <li>Open <code>/segments/x</code>: the app redirects to <code>/</code>.</li>
+        <li>Settings → storage breakdown: the categories add up to 100 %.</li>
+      </ol>
+    </main>
+    <script>
+      // swipe compare: the range value drives --pos (1 listener)
+      addEventListener('input', (e) =>
+        e.target.closest('.rv-swipe')?.style.setProperty('--pos', `${e.target.value}%`),
+      );
+    </script>
+  </body>
+</html>
