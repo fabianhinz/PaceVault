@@ -11,6 +11,6 @@ next: 'Owner decides: explore the UI or plan directly'
 
 ## Idea
 
-Charts can only be zoomed by a mouse drag today (`apps/web/src/components/sessions/charts/SessionChartsExplorer.tsx:351`), so phone users cannot zoom, and cannot "Save as segment" from a range (session-segments Q99, deferred). Idea: range handles sitting on both ends of each chart's x axis that touch users drag to narrow the range, like `research/range-handles-reference.png`.
+Charts can only be zoomed by a mouse drag today (`apps/web/src/components/sessions/charts/SessionChartsExplorer.tsx:350`), so phone users cannot zoom. Idea: range handles sitting on both ends of each chart's x axis that touch users drag to narrow the range, like `research/range-handles-reference.png`.
 
 ## Open questions

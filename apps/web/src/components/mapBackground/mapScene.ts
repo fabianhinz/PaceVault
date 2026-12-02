@@ -1,12 +1,9 @@
-import type { RecordSpan } from '@/lib/analysis/laps.ts';
 import type { MapHover, MapHoverKind } from '@/store/mapFocus.ts';
 
 export type MapScene =
   | { kind: 'overview'; key: string }
   | { kind: 'trip'; key: string; sessionIds: string[] }
   | { kind: 'session'; key: string; sessionId: string }
-  | { kind: 'segmentTab'; key: string }
-  | { kind: 'segmentPage'; key: string; segmentId: string }
   | { kind: 'studioTab'; key: string }
   | { kind: 'studioRoute'; key: string; routeId: string };
 
@@ -16,9 +13,7 @@ interface MapSceneRoute {
   path: string;
   sessionId: string | undefined;
   tripSessionIds: string[] | undefined;
-  segmentId: string | undefined;
   studioRouteId: string | undefined;
-  segmentTab: boolean;
   studioTab: boolean;
 }
 
@@ -36,13 +31,6 @@ const pageScene = (route: MapSceneRoute): MapScene | null => {
       routeId: route.studioRouteId,
     };
   }
-  if (route.segmentId !== undefined) {
-    return {
-      kind: 'segmentPage',
-      key: sceneKeyOf({ kind: 'segmentPage', path }),
-      segmentId: route.segmentId,
-    };
-  }
   if (route.sessionId !== undefined) {
     return {
       kind: 'session',
@@ -58,8 +46,6 @@ export const mapSceneOf = (route: MapSceneRoute): MapScene => {
   const page = pageScene(route);
   if (page !== null) return page;
   if (route.studioTab) return { kind: 'studioTab', key: sceneKeyOf({ kind: 'studioTab', path }) };
-  if (route.segmentTab)
-    return { kind: 'segmentTab', key: sceneKeyOf({ kind: 'segmentTab', path }) };
   if (route.tripSessionIds !== undefined && route.tripSessionIds.length > 0) {
     return {
       kind: 'trip',
@@ -72,11 +58,6 @@ export const mapSceneOf = (route: MapSceneRoute): MapScene => {
 
 export const sceneSessionId = (scene: MapScene): string | null => {
   if (scene.kind === 'session') return scene.sessionId;
-  return null;
-};
-
-export const sceneSegmentId = (scene: MapScene): string | null => {
-  if (scene.kind === 'segmentPage') return scene.segmentId;
   return null;
 };
 
@@ -102,16 +83,4 @@ export const sceneHoveredId = ({
   if (hover === null || hover.sceneKey !== sceneKey) return null;
   if (hover.target.kind !== kind) return null;
   return hover.target.id;
-};
-
-export const sceneHoveredSpan = ({
-  hover,
-  sceneKey,
-}: {
-  hover: MapHover | null;
-  sceneKey: string;
-}): RecordSpan | null => {
-  if (hover === null || hover.sceneKey !== sceneKey) return null;
-  if (hover.target.kind !== 'segmentSpan') return null;
-  return hover.target.span;
 };

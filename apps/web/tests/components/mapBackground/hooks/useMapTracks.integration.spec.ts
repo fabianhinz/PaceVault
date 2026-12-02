@@ -103,18 +103,6 @@ describe('studio map context', () => {
 });
 
 describe('session and trip map context', () => {
-  it('session tracks never flash in on the way from a segment page to a session', () => {
-    const map = renderMapAt('/segments/seg-1');
-
-    act(() => {
-      void map.hook.result.current('/sessions/ride');
-    });
-
-    const sessionRenders = map.renders.filter((render) => render.path === '/sessions/ride');
-    expect(sessionRenders.length).toBeGreaterThan(0);
-    expect(sessionRenders.filter((render) => render.tracks !== 0)).toEqual([]);
-  });
-
   it('a trip shows only its own tracks from its first render', () => {
     useSessionsStore.setState({
       sessions: [

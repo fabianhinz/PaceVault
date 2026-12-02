@@ -22,7 +22,7 @@ export const PvPlotStripMarker: FC<PvPlotStripMarkerProps> = (props) => {
         size={14}
         fill="currentColor"
         strokeWidth={1.5}
-        className={cn(MARKER_CLASS, 'text-best')}
+        className={cn(MARKER_CLASS, 'text-highlight')}
         style={style}
       />
     );

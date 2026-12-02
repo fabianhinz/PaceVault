@@ -122,7 +122,7 @@
   --color-banner-warning: var(--color-amber-500);
   --color-banner-warning-text: var(--color-amber-200);
   --color-banner-warning-icon: var(--color-amber-400);
-  --color-best: var(--color-amber-400);
+  --color-highlight: var(--color-amber-400);
   --color-banner-success: var(--color-emerald-500);
   --color-banner-success-text: var(--color-emerald-200);
   --color-banner-success-icon: var(--color-emerald-400);
@@ -341,7 +341,7 @@
     --color-banner-warning: #d97706;
     --color-banner-warning-text: #92400e;
     --color-banner-warning-icon: #d97706;
-    --color-best: #d97706;
+    --color-highlight: #d97706;
     --color-banner-success: #059669;
     --color-banner-success-text: #065f46;
     --color-banner-success-icon: #059669;

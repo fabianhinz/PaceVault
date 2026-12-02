@@ -53,7 +53,6 @@ interface TrackStyle {
   alphaByIntensity: Record<TrackIntensity, number>;
   blend: TrackBlend;
   lapDim: LapDim;
-  bestMarker: RgbColor;
 }
 
 const colorBySport = (theme: MapTheme): Record<Sport, RgbColor> => ({
@@ -69,7 +68,6 @@ export const TRACK_WIDTH = {
   studioRouteMetres: 8,
   studioHighlightedRouteMetres: 12,
   openedSessionTrackMetres: 12,
-  segmentTrackMetres: 12,
   selectedLapMetres: 12,
   selectedLapMinimumPixels: 5,
   selectedLapOutlineMetres: 19.2,
@@ -90,9 +88,6 @@ export const TRACK_STYLE_BY_MAP_THEME: Record<MapTheme, TrackStyle> = {
     alphaByIntensity: { faint: trackModifiers.alpha.default, warm: 160, hot: 255 },
     blend: 'additive',
     lapDim: { brightness: 0.8, opacity: 1 },
-    // Map twin of the theme's --color-best (amber-400), the colour of every best-pass element;
-    // written out because the dark token is an oklch() value d3-color cannot parse.
-    bestMarker: [255, 185, 0],
   },
   light: {
     // One step darker than the UI's sport colours, so a single pass separates from parks and
@@ -107,7 +102,6 @@ export const TRACK_STYLE_BY_MAP_THEME: Record<MapTheme, TrackStyle> = {
     alphaByIntensity: { faint: 64, warm: 128, hot: 204 },
     blend: 'alpha',
     lapDim: { brightness: 1, opacity: 0.45 },
-    bestMarker: rgbChannels(TOKENS_BY_THEME.light.best),
   },
 };
 
@@ -118,7 +112,6 @@ export const ALPHA_BY_TRACK_INTENSITY = TRACK_STYLE.alphaByIntensity;
 export const TRACK_BLEND = TRACK_STYLE.blend;
 export const TRACK_BLEND_PARAMETERS = BLEND_PARAMETERS_BY_TRACK_BLEND[TRACK_BLEND];
 export const LAP_DIM = TRACK_STYLE.lapDim;
-export const BEST_MARKER_COLOR = TRACK_STYLE.bestMarker;
 
 export const HOVER_MARKER_RADIUS_PX = 12;
 export const HOVER_MARKER_RING_WIDTH_PX = 4;

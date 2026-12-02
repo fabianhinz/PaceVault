@@ -22,14 +22,14 @@ describe('useMapFocusStore', () => {
   });
 
   it('clearMapHover clears only the hover of the same target', () => {
-    const hover = { target: { kind: 'segment' as const, id: 'b' }, sceneKey: 'segmentTab /' };
+    const hover = { target: { kind: 'session' as const, id: 'b' }, sceneKey: 'overview /' };
     useMapFocusStore.getState().setMapHover(hover);
 
-    useMapFocusStore.getState().clearMapHover({ kind: 'segment', id: 'a' });
-    useMapFocusStore.getState().clearMapHover({ kind: 'session', id: 'b' });
+    useMapFocusStore.getState().clearMapHover({ kind: 'session', id: 'a' });
+    useMapFocusStore.getState().clearMapHover({ kind: 'studioRoute', id: 'b' });
     expect(useMapFocusStore.getState().mapHover).toEqual(hover);
 
-    useMapFocusStore.getState().clearMapHover({ kind: 'segment', id: 'b' });
+    useMapFocusStore.getState().clearMapHover({ kind: 'session', id: 'b' });
     expect(useMapFocusStore.getState().mapHover).toBeNull();
   });
 });

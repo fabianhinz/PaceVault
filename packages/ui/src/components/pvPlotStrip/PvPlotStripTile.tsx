@@ -5,18 +5,18 @@ import { PvTypography } from '../pvTypography/PvTypography.tsx';
 import { PvPlotStripMarker } from './PvPlotStripMarker.tsx';
 import type { PlotStripPosition, PlotStripTone } from './types.ts';
 
-type PlotStripTileState = 'idle' | 'pressed' | 'bestPressed';
+type PlotStripTileState = 'idle' | 'pressed' | 'highlightPressed';
 
 const SURFACE_CLASS_BY_PLOT_STRIP_TILE_STATE: Record<PlotStripTileState, string> = {
   idle: 'cursor-pointer border-divider hover:bg-overlay',
   pressed: 'cursor-default border-divider bg-overlay-strong',
-  bestPressed: 'cursor-default border-best/20 bg-best/10',
+  highlightPressed: 'cursor-default border-highlight/20 bg-highlight/10',
 };
 
 const LABEL_CLASS_BY_PLOT_STRIP_TILE_STATE: Record<PlotStripTileState, string> = {
   idle: 'text-text-tertiary',
   pressed: 'text-text-primary',
-  bestPressed: 'text-best',
+  highlightPressed: 'text-highlight',
 };
 
 const plotStripTileState = ({
@@ -27,7 +27,7 @@ const plotStripTileState = ({
   pressed: boolean;
 }): PlotStripTileState => {
   if (!pressed) return 'idle';
-  if (tone === 'best') return 'bestPressed';
+  if (tone === 'highlight') return 'highlightPressed';
   return 'pressed';
   return 'idle';
 };

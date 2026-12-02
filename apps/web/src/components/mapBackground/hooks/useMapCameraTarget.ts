@@ -17,8 +17,6 @@ export const useMapCameraTarget = (): MapCameraTarget => {
         return { kind: 'studioRoute', routeId: scene.routeId };
       case 'studioTab':
         return { kind: 'studioTab' };
-      case 'segmentPage':
-        return { kind: 'segment', segmentId: scene.segmentId };
       case 'session':
         return {
           kind: 'session',
@@ -29,7 +27,6 @@ export const useMapCameraTarget = (): MapCameraTarget => {
       case 'trip':
         return { kind: 'trip', tripKey };
       case 'overview':
-      case 'segmentTab':
         return { kind: 'overview' };
     }
   }, [scene, selectedLapIndex, sessionMapView, tripKey]);

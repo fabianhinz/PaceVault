@@ -1,12 +1,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
-import type { RecordSpan } from '@/lib/analysis/laps.ts';
 
-export type MapHoverTarget =
-  | { kind: 'session'; id: string }
-  | { kind: 'studioRoute'; id: string }
-  | { kind: 'segment'; id: string }
-  | { kind: 'segmentSpan'; id: string; span: RecordSpan };
+export type MapHoverTarget = { kind: 'session'; id: string } | { kind: 'studioRoute'; id: string };
 
 export type MapHoverKind = MapHoverTarget['kind'];
 
